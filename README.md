@@ -39,8 +39,8 @@ EOF
 | Image | Version |
 |---|---|
 | `docker.io/postgres` | `18.7-alpine3.24` |
-| `docker.io/redis` | `8.10.3` |
-| `docker.io/infisical/infisical` | `v0.77.2-postgres` |
+| `docker.io/redis` | `8.12.2` |
+| `docker.io/infisical/infisical` | `v0.146.0-postgres` |
 
 ## Network and access
 
