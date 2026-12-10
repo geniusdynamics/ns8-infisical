@@ -39,8 +39,8 @@ EOF
 | Image | Version |
 |---|---|
 | `docker.io/postgres` | `18.7-alpine3.24` |
-| `docker.io/redis` | `8.10.3` |
-| `docker.io/infisical/infisical` | `v0.77.2-postgres` |
+| `docker.io/redis` | `8.12.2` |
+| `docker.io/infisical/infisical` | `v0.146.0-postgres` |
 
 ## Network and access
 
@@ -120,3 +120,14 @@ Application documentation: https://infisical.com/
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `infisical_module_info`,
+`infisical_module_configured`, `infisical_containers_running` and
+`infisical_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.

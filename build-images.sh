@@ -18,7 +18,7 @@ reponame="infisical"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 # renovate: datasource=docker packageName=docker.io/infisical/infisical
-APP_VERSION=v0.77.2-postgres
+APP_VERSION=v0.146.0-postgres
 
 # Create a new empty container image
 container=$(buildah from scratch)
@@ -52,7 +52,7 @@ buildah config --entrypoint=/ \
     --label="org.nethserver.tcp-ports-demand=1" \
     --label="org.nethserver.rootfull=0" \
     --label="org.nethserver.min-core=3.0.0" \
-    --label="org.nethserver.images=docker.io/postgres:18.7-alpine3.24 docker.io/redis:8.10.3  docker.io/infisical/infisical:${APP_VERSION}" \
+    --label="org.nethserver.images=docker.io/postgres:18.7-alpine3.24 docker.io/redis:8.12.2  docker.io/infisical/infisical:${APP_VERSION}" \
     "${container}"
 # Commit the image
 buildah commit "${container}" "${repobase}/${reponame}"
