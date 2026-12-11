@@ -18,7 +18,7 @@ reponame="infisical"
 # renovate: datasource=npm packageName=corepack
 corepack_version=0.36.0
 # renovate: datasource=docker packageName=docker.io/infisical/infisical
-APP_VERSION=v0.146.0-postgres
+APP_VERSION=v0.167.23
 
 # Create a new empty container image
 container=$(buildah from scratch)
